@@ -1,9 +1,14 @@
-# Speedy Battle Bots — Windows builds
+# Windows test builds
 
-Playable Windows preview builds of Speedy Battle Bots, for friends and playtesters.
-This repository holds **builds only**. The game's source code is private and is not here.
+Playable Windows preview builds of vibegame1 and Gravitational Contention (before: Speedy Battle Bots), for friends and playtesters.
+Download page: https://capsfan900.github.io/speedy-battle-bots-builds/
+This repository holds **builds only**. The source code of the games is private and is not here.
 
-## Download and play
+## vibegame1
+
+Download the .zip, extract all of it, and run `vibegame1.exe`.
+
+## Gravitational Contention
 
 1. Open [Releases](https://github.com/Capsfan900/speedy-battle-bots-builds/releases) and pick the newest one.
 2. Download **SpeedyBattleBots-Setup-….exe** and run it. It installs for your Windows account only
