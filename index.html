@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Speedy Battle Bots — Download</title>
-<meta name="description" content="Speedy Battle Bots downloads are paused while a new build is made.">
+<title>Game test builds — Download</title>
+<meta name="description" content="Windows test builds of vibegame1 and Gravitational Contention.">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700;900&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
@@ -32,6 +32,8 @@
   .build .label{font:700 13px/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
   .build h1{font:900 clamp(30px,6vw,52px)/1 "Barlow Condensed",Barlow,sans-serif;margin:8px 0 6px;letter-spacing:.01em;text-transform:uppercase}
   .build h1 span{color:var(--orange)}
+  .build .name,h1.top{font:900 clamp(30px,6vw,52px)/1 "Barlow Condensed",Barlow,sans-serif;margin:8px 0 6px;letter-spacing:.01em;text-transform:uppercase}
+  .build .name span,h1.top span{color:var(--orange)}
   .build .date{color:var(--muted);font-weight:500;margin:0 0 18px}
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 6px}
   .fact{background:rgba(11,21,38,.55);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -64,15 +66,28 @@
 <div class="vignette"></div>
 <main>
   <header>
-    <img src="logo.png" alt="Speedy Battle Bots" width="1240" height="400">
+    <h1 class="top">Game <span>test builds</span></h1>
   </header>
 
-  <section class="build" aria-labelledby="buildname">
-    <div class="label">Downloads paused</div>
-    <h1 id="buildname">A new build is <span>on the way</span></h1>
-    <p class="date">The recent previews are offline while the game is being updated. Please check back later.</p>
+  <section class="build" id="vibegame1" aria-labelledby="vg">
+    <div class="label">Test build</div>
+    <h2 class="name" id="vg">vibe<span>game1</span></h2>
+    <p class="date">December 27, 2026 · Windows · unfinished</p>
+    <a class="btn" href="https://github.com/Capsfan900/speedy-battle-bots-builds/releases/download/vibegame1-preview-20261227-839ecb0/vibegame1-windows-preview-20261227-839ecb0.zip">Download ZIP <small>1.02 GB · no install</small></a>
+    <ol>
+      <li>Extract all of it, anywhere.</li>
+      <li>Run <strong>vibegame1.exe</strong>.</li>
+      <li>If Windows warns you: <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+    </ol>
+    <p class="sha"><b>SHA-256</b><br>cb2dde0823d37ab62f6730962fc8d71b152a49c029383a653c3cbbbed905e3d2</p>
   </section>
-  <footer>Speedy Battle Bots · development preview</footer>
+
+  <section class="build" id="gravitational-contention" aria-labelledby="gc">
+    <div class="label">Downloads paused</div>
+    <h2 class="name" id="gc">Gravitational <span>Contention</span></h2>
+    <p class="date">Before: Speedy Battle Bots. A new build is on the way. Please check back later.</p>
+  </section>
+  <footer>Development previews</footer>
 </main>
 
 <script>
