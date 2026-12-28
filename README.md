@@ -10,14 +10,10 @@ Download the .zip, extract all of it, and run `vibegame1.exe`.
 
 ## Gravitational Contention
 
-1. Open [Releases](https://github.com/Capsfan900/speedy-battle-bots-builds/releases) and pick the newest one.
-2. Download **SpeedyBattleBots-Setup-….exe** and run it. It installs for your Windows account only
-   (no admin needed) and adds Start menu and desktop shortcuts. A newer Setup updates in place
-   and keeps your settings.
-3. Windows may say "Windows protected your PC", because these free previews are not code-signed.
-   Click **More info**, then **Run anyway**.
+Download the .zip, extract all of it, and run `GravitationalContention.exe`.
 
-No install: download the **.zip** instead, extract all of it, and run `SpeedyBattleBots.exe`.
+Windows may say "Windows protected your PC", because these free previews are not code-signed.
+Click **More info**, then **Run anyway**.
 
 **Everyone playing together online must use the same build.**
 
