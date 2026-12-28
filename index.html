@@ -6,174 +6,152 @@
 <title>Noon Goes Dark — Windows test builds</title>
 <meta name="description" content="Download unfinished Windows test builds of vibegame1 and Gravitational Contention from Noon Goes Dark.">
 <link rel="icon" href="icon.svg">
-<link rel="preload" href="eclipse.webp" as="image" fetchpriority="high">
+
 <style>
   @font-face{font-family:Philosopher;src:url(fonts/philosopher-700.woff2);font-weight:700;font-display:swap}
   @font-face{font-family:Barlow;src:url(fonts/barlow-500.woff2);font-weight:500;font-display:swap}
   @font-face{font-family:Barlow;src:url(fonts/barlow-700.woff2);font-weight:700;font-display:swap}
-  @font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-900.woff2);font-weight:900;font-display:swap}
-  :root{
-    color-scheme:dark;
-    --navy:#050916;
-    --ivory:#f7f8ff;
-    --muted:#bac7dc;
-    --line:#ffffff24;
-  }
+
   *{box-sizing:border-box}
-  body{
-    margin:0; min-height:100vh; color:var(--ivory);
-    background:radial-gradient(ellipse at 50% 15%,#172d59,transparent 67%),var(--navy);
-    font:500 17px/1.5 Barlow,system-ui,sans-serif;
+  body{margin:0;background:#060b1c;color:white;font:500 18px/1.45 Barlow,sans-serif}
+  h1,h2,p{margin:0}
+  header{
+    position:absolute;inset:0 0 auto;z-index:1;text-align:center;padding:34px 0 64px;
+    background:radial-gradient(ellipse 440px 146px at 50% 16%,#050818 10%,#050818cc 48%,transparent),
+               linear-gradient(#050818a8,transparent);
   }
-  .sky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
-  .sky img{
-    position:absolute;left:50%;top:-44px;transform:translateX(-50%);width:770px;height:auto;
-    mask-image:radial-gradient(ellipse 50% 54%,black 48%,transparent);
+  h1{font:700 46px/1 Philosopher,serif}
+  header p{margin-top:8px}
+  .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));--inset:min(3.6vw,80px)}
+  .course{--ink:6 11 28;--accent:#38dcb8}
+  .arena{--ink:18 6 31;--accent:#ff9bd6}
+  section{min-width:0;background:rgb(var(--ink))}
+  .game{
+    isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:end;
+    min-height:max(100vh,720px);min-height:max(100svh,720px);padding-top:420px;
   }
-  .sky::before{
-    content:"";position:absolute;inset:-90px 0 0;
-    background:
-      radial-gradient(1px 1px at 27% 19%,#fff9,transparent) 0 0/139px 157px,
-      radial-gradient(1.5px 1.5px at 62% 41%,#cee7ffbb,transparent) 0 0/263px 211px,
-      radial-gradient(1px 1px at 38% 67%,#fff7,transparent) 0 0/87px 103px;
+  .game img{
+    position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 38%;
   }
-  @media (prefers-reduced-motion:no-preference){
-    .sky::before{animation:drift 24s ease-in-out infinite alternate}
-    @keyframes drift{to{transform:translateY(80px)}}
-    .sky::after{
-      content:"";position:absolute;top:15%;left:-180px;z-index:-1;width:170px;height:1px;
-      background:linear-gradient(90deg,transparent,#aeeaffaa);
-      animation:streak 16s linear infinite;
-    }
-    @keyframes streak{
-      0%{transform:translateX(0)}
-      20%,100%{transform:translateX(calc(100vw + 180px))}
-    }
-    .btn{transition:transform .15s,box-shadow .15s}
-    .btn:hover{transform:translateY(-2px)}
+  .copy{
+    position:relative;padding:0 var(--inset) 44px;
+    background:linear-gradient(rgb(var(--ink) / .77),rgb(var(--ink) / .96) 40%,rgb(var(--ink)));
   }
-  main{max-width:1176px;margin:auto;padding:0 24px 48px}
-  header{text-align:center;padding:235px 0 32px}
-  h1{
-    margin:0;font:700 clamp(32px,5vw,64px)/1.15 Philosopher,Georgia,serif;
-    text-transform:uppercase;letter-spacing:.15em;text-indent:.15em;text-shadow:0 0 24px #90baff8c;
+  .copy::before{
+    content:"";position:absolute;inset:auto 0 100%;height:clamp(100px,19vh,240px);
+    background:linear-gradient(transparent,rgb(var(--ink) / .77));
   }
-  header p,.label{
-    font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-    display:flex;align-items:center;gap:12px;
+  .game h2{font-size:clamp(30px,3.25vw,48px);line-height:1.06;letter-spacing:-.02em}
+  .course h2{font-family:Philosopher,serif;letter-spacing:.06em;text-transform:uppercase}
+  .description{text-wrap:balance;margin:10px 0 20px;max-width:24em;min-height:2.9em}
+  a{
+    display:inline-block;background:var(--accent);color:#04121a;padding:13px 22px;
+    text-decoration:none;text-align:center;font-weight:700;font-size:19px;
   }
-  header p{justify-content:center;margin:12px 0 0;color:#ccdcf6}
-  header p::before,header p::after{content:"";width:56px;height:1px;background:#89a8dc80}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-  .build{
-    display:flex;flex-direction:column;
-    --accent:#73e1ef;--tint:85 218 239;
-    padding:28px 30px 22px;border-radius:18px;
-    background:linear-gradient(145deg,rgb(var(--tint)/.115),transparent 52%),#0e172a;
-    border:1px solid rgb(var(--tint)/.36);
-    box-shadow:0 20px 60px #0004;
-  }
-  #gravitational-contention{--accent:#ffb178;--tint:255 156 90}
-  .label{color:var(--accent);font-size:13px;gap:9px}
-  svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
-  h2{font:900 clamp(33px,calc(4.5vw - 10px),44px)/1.05 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:10px 0 12px}
-  h2 span,li::marker{color:var(--accent)}
-  .description{margin:0;color:#e1e9f6;min-height:3em;text-wrap:balance}
-  .date{margin:22px 0 10px;color:var(--muted);font-size:15px}
-  .btn{
-    display:flex;align-items:center;gap:10px;background:var(--accent);color:var(--navy);
-    text-decoration:none;font-weight:700;font-size:21px;padding:15px 20px;border-radius:11px;
-    box-shadow:0 6px 24px rgb(var(--tint)/.13);
-  }
-  .btn:hover{box-shadow:0 6px 30px rgb(var(--tint)/.35)}
-  .btn small{font-size:16px;margin-left:auto}
+  .arena a{border-radius:12px;color:#24082f}
+  a:hover{background:white}
   :focus-visible{outline:3px solid white;outline-offset:4px}
-  ol{padding-left:21px;margin:20px 0 0}
-  li{margin:6px 0;color:#d6dfef;padding-left:3px}
-  strong{color:var(--ivory);overflow-wrap:anywhere}
-  .warn{color:var(--accent);font-weight:700;margin:12px 0 0}
-  .build > :has(+ details){margin-bottom:18px}
-  details{margin-top:auto;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-  summary{cursor:pointer;padding:14px 0 4px;width:fit-content}
+  .date{margin-top:12px;font-size:16px;color:#dde3f3}
+  .instructions{padding:0 var(--inset) 36px}
+  .genre{color:var(--accent);margin-top:4px}
+  ol{padding-left:1.35em;margin:20px 0;color:#dde3f3;max-width:30em}
+  li{padding-left:4px;margin-bottom:6px}
+  li::marker,.warn{color:var(--accent)}
+  strong{color:white;overflow-wrap:anywhere}
+  .warn{margin-top:16px;font-weight:700}
+  details{border-top:1px solid #ffffff38;color:#dde3f3}
+  summary{cursor:pointer;padding:18px 0;width:fit-content;font-size:22px;line-height:1.2;font-weight:700}
   summary:hover{color:white}
-  code{display:block;overflow-wrap:anywhere;font-size:14px;user-select:all;margin-top:6px}
-  @media(max-width:999px){
-    .grid{grid-template-columns:100%}
-    main{max-width:710px}
-    h2{font-size:clamp(26px,7.4vw,44px)}
-    .description{min-height:0}
+  code{display:block;overflow-wrap:anywhere;font-size:15px;user-select:all}
+  @media(max-width:1000px){
+    body{font-size:17px}
+    a{font-size:18px;padding:13px 16px}
+    .description{max-width:23em}
   }
-  @media(max-width:600px){
-    main{padding:0 14px 28px}
-    header{padding:190px 0 24px}
-    .sky img{width:630px;top:-35px}
-    h1{font-size:8vw;letter-spacing:.09em}
-    header p{font-size:12px}
-    header p::before,header p::after{width:24px}
-    .build{padding:20px 18px 14px}
-    .date{font-size:14px}
-    .grid{gap:18px}
-    .btn{padding:14px;font-size:18px}
-    .btn small{font-size:14px}
-    body{font-size:16px}
+  @media(max-width:800px){
+    .pair{grid-template-columns:100%;--inset:clamp(18px,5.6vw,42px)}
+    header{padding:22px 0 40px;background:linear-gradient(#050818df,#05081880 55%,transparent)}
+    h1{font-size:34px}
+    header p{font-size:16px;margin-top:4px}
+    .game{min-height:clamp(552px,106vw,790px);padding-top:330px}
+    .game img{object-position:50% 26%}
+    .copy::before{height:76px}
+    .game h2{font-size:clamp(32px,8.9vw,44px)}
+    .course h2{font-size:clamp(32px,9.8vw,46px)}
+    .description{min-height:0;max-width:24em;font-size:18px}
+    a{font-size:clamp(16px,4.87vw,19px);padding:13px 5%;width:min(100%,345px)}
+    .date{font-size:clamp(14px,4vw,16px)}
+    .instructions{padding-bottom:8px}
+    .copy{padding-bottom:10px}
+    details{border:0}
+    summary{padding:10px 0 14px;font-size:17px;color:var(--accent)}
+    .warn{margin:0 0 16px}
   }
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true"><img src="eclipse.webp" alt="" width="1280" height="548" fetchpriority="high"></div>
+<header>
+  <h1>Noon Goes Dark</h1>
+  <p>Two games. Unfinished, and playable today.</p>
+</header>
 <main>
-  <header>
-    <h1>Noon Goes Dark</h1>
-    <p>Windows test builds</p>
-  </header>
-  <div class="grid">
-    <section class="build" id="vibegame1" aria-labelledby="vg">
-      <div class="label">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M1 6h6l5 6-5 6H1l5-6zM12 6h5l5 6-5 6h-5l5-6z"/></svg>
-        First-person parkour
+  <div class="pair">
+    <section id="vibegame1" aria-labelledby="vg" class="course">
+      <div class="game">
+        <picture>
+          <source media="(max-width: 500px)" srcset="vibegame1-small.avif">
+          <img src="vibegame1.avif" alt="" fetchpriority="high">
+        </picture>
+        <div class="copy">
+          <h2 id="vg">vibegame1</h2>
+          <p class="description">Sprint across floating platforms, fire at enemies and parry attacks up close.</p>
+          <!-- Build: vibegame1 -->
+          <a aria-describedby="vg" href="https://github.com/Capsfan900/speedy-battle-bots-builds/releases/download/vibegame1-preview-20261227-839ecb0/vibegame1-windows-preview-20261227-839ecb0.zip">Download for Windows, 1.02 GB</a>
+          <p class="date">ZIP from December 27, 2026 · No&nbsp;install</p>
+        </div>
       </div>
-      <h2 id="vg">vibe<span>game1</span></h2>
-      <p class="description">Sprint across floating platforms, fire at enemies and parry attacks up close.</p>
-      <!-- Build: vibegame1 -->
-      <p class="date">December 27, 2026 · Unfinished · No&nbsp;install</p>
-      <a class="btn" aria-describedby="vg" href="https://github.com/Capsfan900/speedy-battle-bots-builds/releases/download/vibegame1-preview-20261227-839ecb0/vibegame1-windows-preview-20261227-839ecb0.zip">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
-        Download ZIP <small>1.02 GB</small>
-      </a>
-      <ol>
-        <li>Extract all of it, anywhere.</li>
-        <li>Run <strong>vibegame1.exe</strong>.</li>
-        <li>If Windows warns you, select <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-      </ol>
-      <details>
-        <summary>SHA-256 checksum</summary>
-        <code>cb2dde0823d37ab62f6730962fc8d71b152a49c029383a653c3cbbbed905e3d2</code>
-      </details>
+      <div class="instructions">
+        <details>
+          <summary aria-describedby="vg">Windows steps and SHA-256</summary>
+          <p class="genre">First-person parkour</p>
+          <ol>
+            <li>Extract all of it, anywhere.</li>
+            <li>Run <strong>vibegame1.exe</strong>.</li>
+            <li>If Windows warns you, select <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+          </ol>
+          <p>SHA-256 checksum</p>
+          <code>cb2dde0823d37ab62f6730962fc8d71b152a49c029383a653c3cbbbed905e3d2</code>
+        </details>
+      </div>
     </section>
-
-    <section class="build" id="gravitational-contention" aria-labelledby="gc">
-      <div class="label">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 0v7m0 10v7M0 12h7m10 0h7"/></svg>
-        Multiplayer arena
+    <section id="gravitational-contention" aria-labelledby="gc" class="arena">
+      <div class="game">
+        <picture>
+          <source media="(max-width: 500px)" srcset="gravitational-small.avif">
+          <img src="gravitational.avif" alt="">
+        </picture>
+        <div class="copy">
+          <h2 id="gc">Gravitational Contention</h2>
+          <p class="description">Race your friends to the weapons, then fight to hold a moving capture zone.</p>
+          <!-- Build: Gravitational Contention -->
+          <a aria-describedby="gc" href="https://github.com/Capsfan900/speedy-battle-bots-builds/releases/download/gravitational-contention-preview-20261228-d0fc21a/GravitationalContention-windows-preview-20261228-d0fc21a.zip">Download for Windows, 535 MB</a>
+          <p class="date">ZIP from December 28, 2026 · No&nbsp;install</p>
+        </div>
       </div>
-      <h2 id="gc">Gravitational <span>Contention</span></h2>
-      <p class="description">Race your friends to the weapons, then fight to hold a moving capture zone.</p>
-      <!-- Build: Gravitational Contention -->
-      <p class="date">December 28, 2026 · Unfinished · No&nbsp;install</p>
-      <a class="btn" aria-describedby="gc" href="https://github.com/Capsfan900/speedy-battle-bots-builds/releases/download/gravitational-contention-preview-20261228-d0fc21a/GravitationalContention-windows-preview-20261228-d0fc21a.zip">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
-        Download ZIP <small>535 MB</small>
-      </a>
-      <ol>
-        <li>Extract all of it, anywhere.</li>
-        <li>Run <strong>GravitationalContention.exe</strong>.</li>
-        <li>If Windows warns you, select <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-      </ol>
-      <p class="warn">To play together, everyone needs this same build.</p>
-      <details>
-        <summary>SHA-256 checksum</summary>
-        <code>6d11fafbe551f6e442a49f8994977973c74e80c9c3d6c3a9da86c09e2c13df75</code>
-      </details>
+      <div class="instructions">
+        <details>
+          <summary aria-describedby="gc">Windows steps and SHA-256</summary>
+          <p class="genre">Multiplayer arena</p>
+          <ol>
+            <li>Extract all of it, anywhere.</li>
+            <li>Run <strong>GravitationalContention.exe</strong>.</li>
+            <li>If Windows warns you, select <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+          </ol>
+          <p>SHA-256 checksum</p>
+          <code>6d11fafbe551f6e442a49f8994977973c74e80c9c3d6c3a9da86c09e2c13df75</code>
+        </details>
+        <p class="warn">To play together, everyone needs this same build.</p>
+      </div>
     </section>
   </div>
 </main>
